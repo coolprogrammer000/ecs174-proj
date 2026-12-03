@@ -1,0 +1,35 @@
+# Python environment for the fake dating profile image detector.
+# Versions are the ones the results in results/ were produced with.
+#
+#   conda env create -f environment.yml
+#   conda activate fake-profile-detector
+name: fake-profile-detector
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      # PyTorch built for CUDA 12.4 (NVIDIA GPU). On a machine without an
+      # NVIDIA GPU, change the next line to:
+      #   --extra-index-url https://download.pytorch.org/whl/cpu
+      - --extra-index-url https://download.pytorch.org/whl/cu124
+      - torch==2.6.0
+      - torchvision==0.21.0
+      - numpy==2.2.6
+      - pandas==2.3.3
+      - matplotlib==3.10.8
+      - seaborn==0.13.2
+      - pillow==12.1.1
+      - tqdm==4.67.3
+      - scikit-learn==1.7.2
+      - scipy==1.15.2
+      - joblib==1.5.3
+      - timm==1.0.3                       # EfficientNet, ResNet, DeiT, ViT pretrained weights
+      - albumentations==1.4.6             # augmentation pipeline
+      - grad-cam==1.5.0                   # Grad-CAM figure in evaluate.py
+      - xgboost==2.0.3                    # XGBoost ensemble
+      - opencv-python-headless==4.13.0.92 # image I/O + YuNet face detector (explain.py)
+      - opencv-python==4.13.0.92          # pulled in by grad-cam; pinned to the same version
+      - kaggle==1.6.12                    # Kaggle CLI for dataset download
+      - kagglehub==1.0.0                  # cross-dataset download (prepare_data_cross.py)

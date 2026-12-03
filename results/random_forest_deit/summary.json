@@ -1,0 +1,6 @@
+{
+  "model": "random_forest+deit",
+  "accuracy": 0.996090973702914,
+  "macro_f1": 0.9960924821543249,
+  "auc_macro": 0.9999469129375965
+}

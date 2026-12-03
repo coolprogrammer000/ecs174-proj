@@ -1,0 +1,141 @@
+model,split,group,n,region,share,share_sem,centre_blob_share,area_share
+efficientnet,test,Real,1865,outside,0.596059,0.00261806,0.338123,0.61568
+efficientnet,test,Real,1865,skin,0.302952,0.00201163,0.465409,0.294154
+efficientnet,test,Real,1865,eyes,0.0490616,0.000500584,0.112108,0.0478155
+efficientnet,test,Real,1865,nose,0.0164798,0.000187461,0.0362986,0.0135491
+efficientnet,test,Real,1865,mouth,0.0354476,0.000407124,0.0480609,0.0288019
+efficientnet,test,Photoshopped,1864,outside,0.326573,0.00184604,0.342733,0.621823
+efficientnet,test,Photoshopped,1864,skin,0.469269,0.00124206,0.464085,0.289835
+efficientnet,test,Photoshopped,1864,eyes,0.0957991,0.000557637,0.110195,0.0468518
+efficientnet,test,Photoshopped,1864,nose,0.0405812,0.000267113,0.0359265,0.013369
+efficientnet,test,Photoshopped,1864,mouth,0.0677771,0.000548158,0.0470616,0.0281207
+efficientnet,test,AI-generated,1866,outside,0.345117,0.00235849,0.329899,0.609355
+efficientnet,test,AI-generated,1866,skin,0.448624,0.00155589,0.468107,0.297485
+efficientnet,test,AI-generated,1866,eyes,0.080873,0.000530435,0.114547,0.0492109
+efficientnet,test,AI-generated,1866,nose,0.0502539,0.000313973,0.0373268,0.0139043
+efficientnet,test,AI-generated,1866,mouth,0.0751325,0.000544952,0.0501198,0.0300455
+resnet,test,Real,1858,outside,0.581316,0.00302859,0.309278,0.615643
+resnet,test,Real,1858,skin,0.315244,0.0022254,0.480698,0.294189
+resnet,test,Real,1858,eyes,0.0549275,0.000723702,0.120727,0.0478138
+resnet,test,Real,1858,nose,0.0156648,0.000247602,0.0397528,0.0135522
+resnet,test,Real,1858,mouth,0.0328482,0.000531427,0.0495441,0.0288013
+resnet,test,Photoshopped,1876,outside,0.292522,0.00194695,0.313509,0.621739
+resnet,test,Photoshopped,1876,skin,0.488782,0.00138022,0.479816,0.289882
+resnet,test,Photoshopped,1876,eyes,0.0956509,0.00066231,0.118746,0.0468716
+resnet,test,Photoshopped,1876,nose,0.042032,0.0003223,0.0393701,0.0133744
+resnet,test,Photoshopped,1876,mouth,0.0810132,0.000651916,0.0485592,0.0281336
+resnet,test,AI-generated,1864,outside,0.352267,0.00249671,0.301094,0.609447
+resnet,test,AI-generated,1864,skin,0.444607,0.00164607,0.483113,0.297398
+resnet,test,AI-generated,1864,eyes,0.0702145,0.00057187,0.123238,0.0492105
+resnet,test,AI-generated,1864,nose,0.0434353,0.000358755,0.0408765,0.0139006
+resnet,test,AI-generated,1864,mouth,0.0894763,0.000642534,0.0516792,0.0300437
+deit,test,Real,1867,outside,0.591719,0.0036232,0.372326,0.615715
+deit,test,Real,1867,skin,0.327475,0.00299698,0.446531,0.294115
+deit,test,Real,1867,eyes,0.0478599,0.000807763,0.102482,0.0478174
+deit,test,Real,1867,nose,0.0183976,0.000410477,0.0325696,0.0135493
+deit,test,Real,1867,mouth,0.0145488,0.000373044,0.0460913,0.0288031
+deit,test,Photoshopped,1869,outside,0.276678,0.00416529,0.377173,0.621738
+deit,test,Photoshopped,1869,skin,0.636914,0.00373201,0.444695,0.289868
+deit,test,Photoshopped,1869,eyes,0.0369514,0.000742421,0.100738,0.0468796
+deit,test,Photoshopped,1869,nose,0.0114645,0.000423552,0.0322341,0.0133746
+deit,test,Photoshopped,1869,mouth,0.0379928,0.000886118,0.0451594,0.0281397
+deit,test,AI-generated,1870,outside,0.887964,0.00196111,0.364402,0.609622
+deit,test,AI-generated,1870,skin,0.101422,0.00175499,0.449308,0.297278
+deit,test,AI-generated,1870,eyes,0.00716831,0.000266108,0.104761,0.0491821
+deit,test,AI-generated,1870,nose,0.000832065,7.25739e-05,0.0334545,0.0138916
+deit,test,AI-generated,1870,mouth,0.00261366,0.00013064,0.0480739,0.030026
+vit,test,Real,1869,outside,0.87063,0.00323003,0.424909,0.615582
+vit,test,Real,1869,skin,0.115533,0.00286527,0.416071,0.294213
+vit,test,Real,1869,eyes,0.00908876,0.000687843,0.0887681,0.0478341
+vit,test,Real,1869,nose,0.000924911,0.000105525,0.0274717,0.0135553
+vit,test,Real,1869,mouth,0.00382378,0.000325031,0.042781,0.0288156
+vit,test,Photoshopped,1869,outside,0.874667,0.00169736,0.430325,0.621742
+vit,test,Photoshopped,1869,skin,0.114487,0.00144606,0.413461,0.289864
+vit,test,Photoshopped,1869,eyes,0.00477494,0.000203875,0.0871783,0.0468778
+vit,test,Photoshopped,1869,nose,0.000256341,2.70029e-05,0.0271627,0.013376
+vit,test,Photoshopped,1869,mouth,0.00581475,0.000466149,0.0418725,0.0281399
+vit,test,AI-generated,1866,outside,0.98063,0.00133504,0.417201,0.609505
+vit,test,AI-generated,1866,skin,0.0161314,0.00108107,0.419077,0.297345
+vit,test,AI-generated,1866,eyes,0.00269237,0.000301201,0.0908926,0.0492087
+vit,test,AI-generated,1866,nose,0.000141932,3.70355e-05,0.0282097,0.0138995
+vit,test,AI-generated,1866,mouth,0.000404438,0.000238079,0.0446196,0.0300424
+efficientnet,cross_eval,"AI, caught",2131,outside,0.411148,0.00282362,0.363194,0.60574
+efficientnet,cross_eval,"AI, caught",2131,skin,0.410529,0.00171102,0.444045,0.295731
+efficientnet,cross_eval,"AI, caught",2131,eyes,0.066192,0.000663415,0.107802,0.0520002
+efficientnet,cross_eval,"AI, caught",2131,nose,0.0435121,0.000414667,0.0338635,0.0143634
+efficientnet,cross_eval,"AI, caught",2131,mouth,0.0686191,0.000688709,0.0510954,0.0321648
+efficientnet,cross_eval,"AI, missed",866,outside,0.592239,0.00463201,0.363213,0.605049
+efficientnet,cross_eval,"AI, missed",866,skin,0.305293,0.00339531,0.444501,0.296605
+efficientnet,cross_eval,"AI, missed",866,eyes,0.0540397,0.000993067,0.107743,0.0519485
+efficientnet,cross_eval,"AI, missed",866,nose,0.0114365,0.00037196,0.0341364,0.0145061
+efficientnet,cross_eval,"AI, missed",866,mouth,0.0369915,0.000950298,0.0504073,0.0318915
+efficientnet,cross_eval,"Real, kept",2945,outside,0.623075,0.0021433,0.393904,0.630005
+efficientnet,cross_eval,"Real, kept",2945,skin,0.283624,0.00159298,0.435521,0.284022
+efficientnet,cross_eval,"Real, kept",2945,eyes,0.0472997,0.000439969,0.0972452,0.0456589
+efficientnet,cross_eval,"Real, kept",2945,nose,0.015093,0.000159743,0.0305278,0.0130424
+efficientnet,cross_eval,"Real, kept",2945,mouth,0.0309088,0.000313713,0.0428026,0.027272
+efficientnet,cross_eval,"Real, flagged",52,outside,0.576991,0.0244095,0.391343,0.62741
+efficientnet,cross_eval,"Real, flagged",52,skin,0.320132,0.0159298,0.437519,0.286329
+efficientnet,cross_eval,"Real, flagged",52,eyes,0.055298,0.00528495,0.0979046,0.0459398
+efficientnet,cross_eval,"Real, flagged",52,nose,0.0214772,0.00285312,0.0309726,0.0132656
+efficientnet,cross_eval,"Real, flagged",52,mouth,0.0261018,0.00358798,0.0422605,0.0270555
+resnet,cross_eval,"AI, caught",1771,outside,0.366596,0.0032782,0.323176,0.606803
+resnet,cross_eval,"AI, caught",1771,skin,0.42319,0.00200006,0.464847,0.29455
+resnet,cross_eval,"AI, caught",1771,eyes,0.070069,0.00086989,0.119587,0.0520928
+resnet,cross_eval,"AI, caught",1771,nose,0.0442508,0.000514568,0.038346,0.0143117
+resnet,cross_eval,"AI, caught",1771,mouth,0.0958944,0.000971525,0.0540434,0.0322423
+resnet,cross_eval,"AI, missed",1226,outside,0.57747,0.00497856,0.321811,0.603718
+resnet,cross_eval,"AI, missed",1226,skin,0.31336,0.00343126,0.467583,0.298054
+resnet,cross_eval,"AI, missed",1226,eyes,0.0670628,0.0014116,0.119148,0.0518299
+resnet,cross_eval,"AI, missed",1226,nose,0.0163031,0.00050819,0.0388363,0.0145389
+resnet,cross_eval,"AI, missed",1226,mouth,0.0258033,0.000831665,0.0526212,0.0318599
+resnet,cross_eval,"Real, kept",2897,outside,0.597679,0.00273093,0.353684,0.630069
+resnet,cross_eval,"Real, kept",2897,skin,0.302838,0.00199017,0.458621,0.284002
+resnet,cross_eval,"Real, kept",2897,eyes,0.0565541,0.000682679,0.10825,0.0456378
+resnet,cross_eval,"Real, kept",2897,nose,0.0156319,0.000223374,0.0346139,0.0130396
+resnet,cross_eval,"Real, kept",2897,mouth,0.0272965,0.000411819,0.044831,0.0272513
+resnet,cross_eval,"Real, flagged",100,outside,0.422143,0.0175421,0.348472,0.626794
+resnet,cross_eval,"Real, flagged",100,skin,0.416682,0.0109611,0.460847,0.285793
+resnet,cross_eval,"Real, flagged",100,eyes,0.0698558,0.00458504,0.109875,0.0464158
+resnet,cross_eval,"Real, flagged",100,nose,0.0290648,0.00265641,0.0351532,0.0132374
+resnet,cross_eval,"Real, flagged",100,mouth,0.0622543,0.00462337,0.0456529,0.0277591
+deit,cross_eval,"AI, caught",2108,outside,0.883795,0.00210236,0.37328,0.606247
+deit,cross_eval,"AI, caught",2108,skin,0.0991321,0.00176622,0.43786,0.295017
+deit,cross_eval,"AI, caught",2108,eyes,0.0130629,0.000370171,0.105327,0.0521106
+deit,cross_eval,"AI, caught",2108,nose,0.000849116,5.80851e-05,0.0328065,0.0143456
+deit,cross_eval,"AI, caught",2108,mouth,0.00316103,0.000126975,0.0507259,0.032279
+deit,cross_eval,"AI, missed",889,outside,0.557671,0.00461116,0.371978,0.603865
+deit,cross_eval,"AI, missed",889,skin,0.362132,0.00392701,0.441079,0.298274
+deit,cross_eval,"AI, missed",889,eyes,0.0491273,0.00109975,0.104653,0.0516879
+deit,cross_eval,"AI, missed",889,nose,0.0224325,0.000767254,0.0331822,0.0145445
+deit,cross_eval,"AI, missed",889,mouth,0.0086368,0.000399925,0.0491083,0.0316279
+deit,cross_eval,"Real, kept",2916,outside,0.550151,0.00326173,0.403875,0.630337
+deit,cross_eval,"Real, kept",2916,skin,0.362313,0.00266348,0.42977,0.283849
+deit,cross_eval,"Real, kept",2916,eyes,0.0464611,0.000714189,0.0945937,0.0455775
+deit,cross_eval,"Real, kept",2916,nose,0.0277565,0.000477451,0.029578,0.0130264
+deit,cross_eval,"Real, kept",2916,mouth,0.0133182,0.000339205,0.0421829,0.02721
+deit,cross_eval,"Real, flagged",81,outside,0.778864,0.0196039,0.3884,0.616364
+deit,cross_eval,"Real, flagged",81,skin,0.179231,0.0154859,0.434899,0.291745
+deit,cross_eval,"Real, flagged",81,eyes,0.0244109,0.00291856,0.100203,0.0487676
+deit,cross_eval,"Real, flagged",81,nose,0.0052273,0.00116526,0.0312381,0.013759
+deit,cross_eval,"Real, flagged",81,mouth,0.0122668,0.00200111,0.0452596,0.0293643
+vit,cross_eval,"AI, caught",2418,outside,0.934444,0.00261159,0.39673,0.604902
+vit,cross_eval,"AI, caught",2418,skin,0.0484233,0.00194377,0.425229,0.296344
+vit,cross_eval,"AI, caught",2418,eyes,0.0149183,0.000688771,0.0987541,0.0520919
+vit,cross_eval,"AI, caught",2418,nose,0.00193602,0.000135312,0.0305238,0.0144372
+vit,cross_eval,"AI, caught",2418,mouth,0.000278604,3.05717e-05,0.0487628,0.0322248
+vit,cross_eval,"AI, missed",579,outside,0.802528,0.00713028,0.399882,0.608208
+vit,cross_eval,"AI, missed",579,skin,0.171919,0.00593099,0.424303,0.294478
+vit,cross_eval,"AI, missed",579,eyes,0.0198138,0.0018136,0.0980075,0.0515396
+vit,cross_eval,"AI, missed",579,nose,0.00146804,0.000221657,0.030141,0.0142688
+vit,cross_eval,"AI, missed",579,mouth,0.00427104,0.000653506,0.0476671,0.0315058
+vit,cross_eval,"Real, kept",2963,outside,0.8822,0.00264419,0.427678,0.630009
+vit,cross_eval,"Real, kept",2963,skin,0.106292,0.00233239,0.415461,0.284049
+vit,cross_eval,"Real, kept",2963,eyes,0.00707481,0.000470495,0.0885815,0.0456449
+vit,cross_eval,"Real, kept",2963,nose,0.000871702,9.77182e-05,0.0274173,0.0130444
+vit,cross_eval,"Real, kept",2963,mouth,0.00356094,0.000333107,0.0408625,0.0272532
+vit,cross_eval,"Real, flagged",34,outside,0.86139,0.0249443,0.41999,0.625701
+vit,cross_eval,"Real, flagged",34,skin,0.119836,0.0205929,0.417785,0.285201
+vit,cross_eval,"Real, flagged",34,eyes,0.00835454,0.00336124,0.0913377,0.0473088
+vit,cross_eval,"Real, flagged",34,nose,0.00142231,0.000728201,0.0278362,0.01321
+vit,cross_eval,"Real, flagged",34,mouth,0.0089965,0.00441839,0.0430511,0.0285794

@@ -1,0 +1,6 @@
+{
+  "model": "random_forest+vit",
+  "accuracy": 0.996090973702914,
+  "macro_f1": 0.996093370517611,
+  "auc_macro": 0.9999495886013127
+}

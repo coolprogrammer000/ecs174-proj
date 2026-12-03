@@ -1,0 +1,9 @@
+              precision    recall  f1-score   support
+
+        real       0.99      0.99      0.99      1876
+photoshopped       1.00      1.00      1.00      1876
+ai_generated       0.99      0.99      0.99      1876
+
+    accuracy                           0.99      5628
+   macro avg       0.99      0.99      0.99      5628
+weighted avg       0.99      0.99      0.99      5628

@@ -1,0 +1,97 @@
+model,ordering,fraction_blurred,mean_prob_original_class,prediction_kept,n
+efficientnet,Grad-CAM,0,0.994351,1,600
+efficientnet,Grad-CAM,0.05,0.953156,0.961667,600
+efficientnet,Grad-CAM,0.1,0.875558,0.888333,600
+efficientnet,Grad-CAM,0.2,0.760715,0.755,600
+efficientnet,Grad-CAM,0.3,0.677565,0.68,600
+efficientnet,Grad-CAM,0.4,0.594367,0.598333,600
+efficientnet,Grad-CAM,0.5,0.504961,0.503333,600
+efficientnet,Grad-CAM,0.6,0.428633,0.425,600
+efficientnet,Centre blob,0,0.994351,1,600
+efficientnet,Centre blob,0.05,0.960544,0.971667,600
+efficientnet,Centre blob,0.1,0.891128,0.905,600
+efficientnet,Centre blob,0.2,0.815437,0.823333,600
+efficientnet,Centre blob,0.3,0.77588,0.778333,600
+efficientnet,Centre blob,0.4,0.707947,0.706667,600
+efficientnet,Centre blob,0.5,0.647472,0.641667,600
+efficientnet,Centre blob,0.6,0.586036,0.59,600
+efficientnet,Random,0,0.994351,1,600
+efficientnet,Random,0.05,0.974304,0.983333,600
+efficientnet,Random,0.1,0.912514,0.918333,600
+efficientnet,Random,0.2,0.721274,0.72,600
+efficientnet,Random,0.3,0.594037,0.593333,600
+efficientnet,Random,0.4,0.531196,0.53,600
+efficientnet,Random,0.5,0.499034,0.501667,600
+efficientnet,Random,0.6,0.46019,0.455,600
+resnet,Grad-CAM,0,0.993252,1,600
+resnet,Grad-CAM,0.05,0.848984,0.866667,600
+resnet,Grad-CAM,0.1,0.717306,0.716667,600
+resnet,Grad-CAM,0.2,0.515188,0.506667,600
+resnet,Grad-CAM,0.3,0.387392,0.375,600
+resnet,Grad-CAM,0.4,0.357249,0.351667,600
+resnet,Grad-CAM,0.5,0.336752,0.333333,600
+resnet,Grad-CAM,0.6,0.336498,0.335,600
+resnet,Centre blob,0,0.993252,1,600
+resnet,Centre blob,0.05,0.888599,0.906667,600
+resnet,Centre blob,0.1,0.686789,0.683333,600
+resnet,Centre blob,0.2,0.558888,0.541667,600
+resnet,Centre blob,0.3,0.446076,0.433333,600
+resnet,Centre blob,0.4,0.430141,0.406667,600
+resnet,Centre blob,0.5,0.394681,0.378333,600
+resnet,Centre blob,0.6,0.360784,0.348333,600
+resnet,Random,0,0.993252,1,600
+resnet,Random,0.05,0.945979,0.96,600
+resnet,Random,0.1,0.792907,0.805,600
+resnet,Random,0.2,0.480287,0.47,600
+resnet,Random,0.3,0.358588,0.35,600
+resnet,Random,0.4,0.335009,0.333333,600
+resnet,Random,0.5,0.332457,0.331667,600
+resnet,Random,0.6,0.331854,0.331667,600
+deit,Grad-CAM,0,0.99651,1,600
+deit,Grad-CAM,0.05,0.973404,0.98,600
+deit,Grad-CAM,0.1,0.934899,0.936667,600
+deit,Grad-CAM,0.2,0.823288,0.83,600
+deit,Grad-CAM,0.3,0.686919,0.688333,600
+deit,Grad-CAM,0.4,0.585896,0.58,600
+deit,Grad-CAM,0.5,0.532666,0.533333,600
+deit,Grad-CAM,0.6,0.515536,0.515,600
+deit,Centre blob,0,0.99651,1,600
+deit,Centre blob,0.05,0.9675,0.97,600
+deit,Centre blob,0.1,0.924499,0.931667,600
+deit,Centre blob,0.2,0.873715,0.873333,600
+deit,Centre blob,0.3,0.804786,0.806667,600
+deit,Centre blob,0.4,0.706177,0.703333,600
+deit,Centre blob,0.5,0.668008,0.668333,600
+deit,Centre blob,0.6,0.631122,0.638333,600
+deit,Random,0,0.99651,1,600
+deit,Random,0.05,0.97323,0.98,600
+deit,Random,0.1,0.937651,0.943333,600
+deit,Random,0.2,0.770701,0.783333,600
+deit,Random,0.3,0.589188,0.588333,600
+deit,Random,0.4,0.482852,0.48,600
+deit,Random,0.5,0.443707,0.441667,600
+deit,Random,0.6,0.416431,0.413333,600
+vit,Grad-CAM,0,0.997648,1,600
+vit,Grad-CAM,0.05,0.978035,0.978333,600
+vit,Grad-CAM,0.1,0.954201,0.955,600
+vit,Grad-CAM,0.2,0.875188,0.878333,600
+vit,Grad-CAM,0.3,0.778623,0.781667,600
+vit,Grad-CAM,0.4,0.664241,0.658333,600
+vit,Grad-CAM,0.5,0.597598,0.59,600
+vit,Grad-CAM,0.6,0.526402,0.525,600
+vit,Centre blob,0,0.997648,1,600
+vit,Centre blob,0.05,0.990432,0.99,600
+vit,Centre blob,0.1,0.940097,0.943333,600
+vit,Centre blob,0.2,0.910162,0.915,600
+vit,Centre blob,0.3,0.871838,0.873333,600
+vit,Centre blob,0.4,0.777254,0.775,600
+vit,Centre blob,0.5,0.719475,0.721667,600
+vit,Centre blob,0.6,0.6615,0.66,600
+vit,Random,0,0.997648,1,600
+vit,Random,0.05,0.974481,0.976667,600
+vit,Random,0.1,0.943108,0.948333,600
+vit,Random,0.2,0.767278,0.765,600
+vit,Random,0.3,0.607558,0.601667,600
+vit,Random,0.4,0.530699,0.536667,600
+vit,Random,0.5,0.477163,0.473333,600
+vit,Random,0.6,0.436661,0.431667,600

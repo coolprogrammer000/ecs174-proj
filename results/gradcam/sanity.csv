@@ -1,0 +1,9 @@
+model,randomised,n,spearman_mean,spearman_sd,undefined_rate
+efficientnet,head,300,0.141675,0.320063,0
+efficientnet,head + top layers,300,-0.0465863,0.174794,0
+resnet,head,300,0.217715,0.258161,0
+resnet,head + top layers,300,0.142195,0.191975,0
+deit,head,300,0.0449446,0.203161,0
+deit,head + top layers,300,0.0489703,0.161815,0
+vit,head,300,0.15811,0.296402,0
+vit,head + top layers,300,0.0896439,0.22133,0

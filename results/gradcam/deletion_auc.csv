@@ -1,0 +1,13 @@
+model,ordering,n,deletion_auc
+efficientnet,Grad-CAM,600,0.68896
+efficientnet,Centre blob,600,0.772827
+efficientnet,Random,600,0.66596
+resnet,Grad-CAM,600,0.495936
+resnet,Centre blob,600,0.536314
+resnet,Random,600,0.498042
+deit,Grad-CAM,600,0.72059
+deit,Centre blob,600,0.799083
+deit,Random,600,0.655607
+vit,Grad-CAM,600,0.772155
+vit,Centre blob,600,0.843197
+vit,Random,600,0.674169

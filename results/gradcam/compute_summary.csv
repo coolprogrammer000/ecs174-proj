@@ -1,0 +1,9 @@
+model,split,n,accuracy,map_grid,empty_map_rate
+efficientnet,test,5628,0.994136,7,0
+resnet,test,5628,0.99467,7,0
+deit,test,5628,0.996091,14,0
+vit,test,5628,0.995736,14,0.000177683
+efficientnet,cross_eval,5994,0.846847,7,0
+resnet,cross_eval,5994,0.778779,7,0
+deit,cross_eval,5994,0.838172,14,0
+vit,cross_eval,5994,0.897731,14,0.000166834
