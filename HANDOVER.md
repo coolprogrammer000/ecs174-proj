@@ -16,10 +16,10 @@ The work was done in two phases.
 
 ### Phase 1: classification pipeline (built first)
 
-**Data.** Three public datasets were combined (sources and citations in section 8):
+**Data.** Two public datasets supply every training, validation and test image; a third is downloaded but contributes none (sources and citations in section 8):
 - *A. 140k Real and Fake Faces* (Kaggle): 70k real FFHQ photos and 70k StyleGAN faces. These provide the real and AI-generated classes.
-- *B. CelebHQ-FM* (face-manipulation research dataset): per-person folders with an original CelebA-HQ photo and several edits made with a GAN-based editing tool. Edits include smile, not smile, young, old and surprised, at two strengths. Test persons also get three edits never applied to training persons: angry, purple hair and "Taylor Swift". These provide the photoshopped class; the originals are added to the real class.
-- *C. Photoshopped Faces* (Kaggle): 1,000 retouched portraits, added to training only.
+- *B. CelebHQ-FM* (face-manipulation research dataset): per-person folders with an original CelebA-HQ photo and several edits made with a GAN-based editing tool. Dataset B's own training persons have five edits (smile, not smile, young, old, surprised). Its test persons have 12: the same five, a weaker version of four of them, and angry, purple hair and "Taylor Swift". `prepare_data_local.py` pools both partitions before splitting, so all 12 edit types appear in our train, val and test splits. These edits make up the whole photoshopped class; the originals are added to the real class.
+- *C. Photoshopped Faces* (Kaggle): 1,000 retouched portraits. `prepare_data_local.py` appends them to the training pool after the dataset B edits, but dataset B's 8,892 training edits already fill the training cap (8,754), so **none of them are used**. Leaving the dataset out gives identical splits.
 
 **Splitting.** `prepare_data_local.py` splits dataset B **by person** (70/15/15), so no identity appears in two splits. Classes are then balanced 1:1:1 within each split:
 
@@ -240,24 +240,22 @@ Figures: `region_shares_cross_eval.png`, `mean_maps_cross_eval.png`, `examples_c
 
 | Edit | n | Recall (Eff / Res / DeiT / ViT) | Energy in edited area (uniform = 0.20) |
 |---|---|---|---|
-| Taylor Swift* | 93 | 100.0 / 100.0 / 100.0 / 100.0 | 0.17 / 0.15 / 0.15 / 0.22 |
-| angry* | 93 | 100.0 / 100.0 / 100.0 / 100.0 | 0.24 / 0.26 / 0.18 / 0.22 |
+| Taylor Swift | 93 | 100.0 / 100.0 / 100.0 / 100.0 | 0.17 / 0.15 / 0.15 / 0.22 |
+| angry | 93 | 100.0 / 100.0 / 100.0 / 100.0 | 0.24 / 0.26 / 0.18 / 0.22 |
 | not smile high | 245 | 100.0 / 100.0 / 100.0 / 100.0 | 0.23 / 0.24 / 0.16 / 0.20 |
 | not smile low | 93 | 98.9 / 100.0 / 100.0 / 100.0 | 0.25 / 0.27 / 0.19 / 0.17 |
 | old high | 245 | 98.4 / 100.0 / 99.2 / 99.6 | 0.18 / 0.17 / 0.18 / 0.24 |
 | old low | 93 | 100.0 / 100.0 / 97.8 / 98.9 | 0.17 / 0.16 / 0.16 / 0.25 |
-| purple hair* | 93 | 100.0 / 100.0 / 100.0 / 100.0 | 0.13 / 0.12 / 0.17 / 0.29 |
+| purple hair | 93 | 100.0 / 100.0 / 100.0 / 100.0 | 0.13 / 0.12 / 0.17 / 0.29 |
 | smile high | 245 | 99.6 / 100.0 / 100.0 / 100.0 | 0.24 / 0.24 / 0.17 / 0.18 |
 | smile low | 93 | 98.9 / 100.0 / 100.0 / 98.9 | 0.25 / 0.27 / 0.17 / 0.15 |
 | surprised | 245 | 100.0 / 100.0 / 100.0 / 99.6 | 0.21 / 0.21 / 0.18 / 0.23 |
 | young high | 245 | 98.4 / 100.0 / 99.6 / 99.6 | 0.20 / 0.20 / 0.17 / 0.24 |
 | young low | 93 | 98.9 / 100.0 / 97.8 / 97.8 | 0.17 / 0.17 / 0.16 / 0.25 |
 
-\* Edit types never applied to the training persons of dataset B.
-
-- Every edit type is caught 98–100% of the time, including the three never seen in training.
+- Every edit type is caught 98–100% of the time, and the weak (`low`) edits within 2 points of the strong (`high`) ones. None of the types is unseen: dataset B's partitions are pooled before splitting, so each also appears in training.
 - Yet the models' attention in the edited area stays close to what uniform attention would give (0.12–0.29 against 0.20). Even purple hair gets *less* than uniform attention from the CNNs.
-- This suggests the models detect a **trace left by the editing tool across the whole image**, not the edit itself. That would also explain the near-perfect recall on unseen edit types.
+- This suggests the models detect a **trace left by the editing tool across the whole image**, not the edit itself. That would also explain why weak edits are caught about as often as strong ones.
 - Caveat: the editing tool re-renders the whole face, so the "edited area" is approximate.
 
 Figures: `edit_recall.png`, `edit_attention.png`.
@@ -344,7 +342,7 @@ Figure: `sanity.png`.
 3. **CNNs and transformers look at different things.** The CNNs' Grad-CAM maps are essentially central blobs; the transformers attend mostly to hair and background.
 4. **The attention pattern explains the generalisation failures**, in opposite directions for the two families (RQ1b).
 5. **Grad-CAM is only partly faithful for fake detection.** It doesn't beat random blobs in the deletion test, and it misses the eyes, which occlusion shows are a specific cue for AI faces in every model. Fine detail spread across the image matters more than any region Grad-CAM picks out.
-6. **Photoshop detection appears to rely on a trace left by the editing tool**, not on the edit: unseen edit types are caught perfectly while attention ignores the edited area.
+6. **Photoshop detection appears to rely on a trace left by the editing tool**, not on the edit: every edit type, weak or strong, is caught 98–100% of the time while attention ignores the edited area.
 7. The maps pass the randomisation sanity check, so these patterns come from what the models learned.
 
 ---
@@ -355,7 +353,8 @@ Figure: `sanity.png`.
 - Grad-CAM maps are coarse (7 × 7 for the CNNs, 14 × 14 for the transformers); an eye covers one or two cells of a CNN map.
 - Face regions are ellipses placed from five landmarks, so they are approximate.
 - The "edited area" for photoshop edits is approximate, because the editing tool re-renders the whole face.
-- The photoshopped class comes mainly from one editing tool, so "photoshopped" may partly mean "made with that tool".
+- The photoshopped class comes entirely from one editing tool (dataset B), so "photoshopped" may partly mean "made with that tool".
+- Every edit type in the test set also appears in training, so the edit analysis cannot show generalisation to new kinds of edit.
 - The unseen-data test covers only real vs AI; there is no unseen photoshop dataset.
 - Ensembles cannot be explained with Grad-CAM directly; their backbone's map is used as a proxy.
 - Deletion and occlusion use blur, which mostly tests reliance on fine detail; other ways of removing content can give different curves.
@@ -368,7 +367,7 @@ Figure: `sanity.png`.
 |---|---|---|
 | 140k Real and Fake Faces | Kaggle `xhlulu/140k-real-and-fake-faces` | real (FFHQ) + AI-generated (StyleGAN) |
 | CelebHQ-FM | github.com/stresearch/face-manipulation-datasets | photoshopped class + extra real |
-| Photoshopped Faces | Kaggle `tbourton/photoshopped-faces` | extra photoshopped training images |
+| Photoshopped Faces | Kaggle `tbourton/photoshopped-faces` | downloaded, but none of its images are selected (section 2) |
 | AI Face Dataset 3000 | Kaggle `shavaizbutt/ai-face-dataset-3000-images` | unseen AI faces |
 | CelebA-HQ resized 256×256 | Kaggle `badasstechie/celebahq-resized-256x256` | unseen real faces |
 | YuNet face detector | github.com/opencv/opencv_zoo | face regions |
@@ -385,7 +384,7 @@ Figure: `sanity.png`.
 
 1. **Introduction:** fake dating profiles; the three kinds of fake; the research questions.
 2. **Related work:** GAN and fake-face detection, generalisation to unseen generators, saliency methods and their faithfulness.
-3. **Data:** the three sources, person-aware splitting, class balance, the unseen datasets.
+3. **Data:** the sources (dataset C is downloaded but contributes no images), person-aware splitting, class balance, the unseen datasets.
 4. **Methods:** models and training; ensembles; evaluation protocols; Grad-CAM, face regions, baselines, deletion, occlusion, robustness and sanity check.
 5. **Results:**
    - Classification: tables 5.1–5.3 with `model_comparison.png`.

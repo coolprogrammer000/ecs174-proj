@@ -6,15 +6,15 @@ Output structure
 data/processed/
 ├── train/
 │   ├── real/
-│   ├── photoshopped/    (ALL edits for train-split persons)
+│   ├── photoshopped/    (edits of train-split persons, capped)
 │   └── ai_generated/
 ├── val/
 │   ├── real/
-│   ├── photoshopped/    (ONE random edit per val-split person)
+│   ├── photoshopped/    (edits of val-split persons, capped)
 │   └── ai_generated/
 └── test/
     ├── real/
-    ├── photoshopped/    (ONE random edit per test-split person)
+    ├── photoshopped/    (edits of test-split persons, capped)
     └── ai_generated/
 
 Identity-aware splitting
@@ -31,14 +31,16 @@ Strategy:
   5. Real (_orig.jpg per person) follows the same person split, topped up
      with real_vs_fake/real/ images (randomly assigned to splits).
   6. AI-generated images are randomly split (no person identity concern).
-  7. photoshopped/modified/ (Kaggle dataset, separate persons) added to train.
+  7. photoshopped/modified/ (Kaggle dataset, separate persons) is appended to the
+     train pool after the edits. Val is the bottleneck split and the train edits
+     alone fill the train cap, so in practice none of these images are selected.
 
 Raw data layout
 ───────────────
   ai_generated/real_vs_fake/real-vs-fake/{train,valid,test}/{real,fake}/
   photoshopped/{train,test}/<person_id>/
       <id>_orig.jpg, <id>_ref.jpg, <id>_none.jpg, <id>_<edit>_<level>.jpg
-  photoshopped/modified/  (1000 extra photoshopped images)
+  photoshopped/modified/  (1000 extra photoshopped images; optional, see step 7)
 
 Usage
 ─────
@@ -199,7 +201,9 @@ def main() -> None:
                 orig_by_split[split].append(data["orig"])
             ps_by_split[split].extend(data["edits"])
 
-    # Add photoshopped/modified/ to train (separate persons, no leakage risk)
+    # Append photoshopped/modified/ to the train pool (separate persons, no leakage
+    # risk). It comes after the edits, so the train cap below cuts it off when the
+    # edits alone fill the cap, which they do with the published data.
     modified_dir = RAW / "photoshopped" / "modified"
     modified = [p for p in _listdir(modified_dir) if _is_image(p)] if modified_dir.exists() else []
     ps_by_split["train"].extend(modified)

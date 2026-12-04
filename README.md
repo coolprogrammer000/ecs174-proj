@@ -96,7 +96,7 @@ If a download below fails with `403 Forbidden`, open that dataset's Kaggle page 
 
 ### Step 3: Download the raw datasets
 
-Three datasets go under `data/raw/`. Run these commands from the repository root.
+Two datasets are required and a third (C) is optional; they go under `data/raw/`. Run these commands from the repository root.
 
 > **Windows PowerShell:** type `curl.exe`, not `curl` (in PowerShell 5.1, `curl` is a different command).
 
@@ -110,7 +110,7 @@ curl -L --create-dirs -o data/raw/photoshopped/test.zip https://38cc41b1-f06c-4f
 tar -xf data/raw/photoshopped/train.zip -C data/raw/photoshopped
 tar -xf data/raw/photoshopped/test.zip -C data/raw/photoshopped
 
-# C. Photoshopped Faces → extra "photoshopped" training images (small)
+# C. Photoshopped Faces → optional: none of its images end up in the splits (see Step 4)
 kaggle datasets download -d tbourton/photoshopped-faces -p data/raw/photoshopped --unzip
 ```
 
@@ -126,12 +126,12 @@ data/raw/
 └── photoshopped/
     ├── train/<person_id>/     # 1,141 person folders (dataset B)
     ├── test/<person_id>/      #   588 person folders (dataset B)
-    ├── modified/              # 1,000 images (dataset C, used)
+    ├── modified/              # 1,000 images (dataset C, read but never selected)
     ├── original/              # dataset C, not used
     └── reference/             # dataset C, not used
 ```
 
-If dataset C unpacked into an extra folder (for example `data/raw/photoshopped/photoshopped-faces/modified/`), move `modified/`, `original/` and `reference/` up one level.
+Dataset C is optional (see Step 4); without it, these three folders are simply missing. If dataset C unpacked into an extra folder (for example `data/raw/photoshopped/photoshopped-faces/modified/`), move `modified/`, `original/` and `reference/` up one level.
 
 Each dataset B person folder holds the original photo, an unedited re-render and the edits:
 
@@ -152,11 +152,11 @@ python prepare_data_local.py
 ```
 
 This performs **person-aware splitting** to prevent identity leakage:
-- Dataset B persons are split 70/15/15 into train/val/test groups, so no person appears in two splits.
+- Dataset B's own `train/` and `test/` persons are pooled, then split 70/15/15 into train/val/test groups, so no person appears in two splits. Because of the pooling, all 12 edit types appear in every split, including the 7 that dataset B gives only to its own test persons.
 - Every person contributes **all** their edits to their split's photoshopped pool, and their `_orig.jpg` to the real pool.
 - Per-split caps are computed so final image counts land on 70/15/15.
 - All three classes are balanced within each split (1:1:1). Real images are topped up from dataset A; AI-generated images come from dataset A.
-- Dataset C (`modified/`) is added to the training split only.
+- Dataset C (`modified/`) is appended to the training pool after the dataset B edits. The validation split runs out of edits first (1,876), which caps training at 8,754, and dataset B alone already supplies 8,892 training edits. So none of dataset C's images are selected, and the splits are identical with or without it.
 
 Output: `data/processed/{train,val,test}/{real,photoshopped,ai_generated}/`. Expected counts:
 
@@ -436,7 +436,7 @@ All training hyperparameters are in `config.py`:
 | Class | Source | Description |
 |---|---|---|
 | Real | Dataset A `real_vs_fake/real/` + dataset B `_orig.jpg` | Unmanipulated FFHQ and CelebA-HQ face photos |
-| Photoshopped | Dataset B edits + dataset C `modified/` | Facial edits: smile, age, expression changes; dataset B's test persons add edits never seen in its training persons (angry, purple hair, "Taylor Swift") |
+| Photoshopped | Dataset B edits | Facial edits: smile, age, expression, purple hair and "Taylor Swift" changes (12 types). Dataset B's two partitions are pooled before splitting, so every edit type appears in training |
 | AI-generated | Dataset A `real_vs_fake/fake/` | StyleGAN-generated synthetic faces |
 
 ## Data sources and citations
@@ -445,7 +445,7 @@ All training hyperparameters are in `config.py`:
 |---|---|---|
 | A. 140k Real and Fake Faces | Kaggle `xhlulu/140k-real-and-fake-faces` | real + AI-generated classes |
 | B. CelebHQ-FM | github.com/stresearch/face-manipulation-datasets | photoshopped class (+ extra real images) |
-| C. Photoshopped Faces | Kaggle `tbourton/photoshopped-faces` | extra photoshopped training images |
+| C. Photoshopped Faces | Kaggle `tbourton/photoshopped-faces` | optional; read by the script, but none of its images are selected (Step 4) |
 | AI Face Dataset 3000 | Kaggle `shavaizbutt/ai-face-dataset-3000-images` | cross-dataset AI faces |
 | CelebA-HQ resized 256×256 | Kaggle `badasstechie/celebahq-resized-256x256` | cross-dataset real faces |
 | YuNet face detector | github.com/opencv/opencv_zoo | face regions for the Grad-CAM analysis |
